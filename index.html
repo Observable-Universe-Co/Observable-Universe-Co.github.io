@@ -44,17 +44,15 @@
     display: block;
     margin: 16px auto;
   }
-  .wares a {
-   max-width: 20%;
+  .wares {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 8px;
   }
   .wares img {
-    width: 100%;
+    max-width: 25%;
     height: auto;
-    display: block;
-  }
-  .wares a:hover img {
-    transform: scale(1.1);
-    transition: transform 0.15s;
   }
   #bloat-trigger {
    cursor: pointer;
