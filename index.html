@@ -54,6 +54,16 @@
     max-width: 25%;
     height: auto;
   }
+  #bloat-trigger {
+   cursor: pointer;
+  }
+  @keyframes stretch {
+   0%, 100% { width: 128px; height: 64px; }
+   50%      { width: 64px;  height: 128px; }
+  }
+  .stuff.stretching img {
+   animation: stretch 1s ease-in-out infinite;
+  }
  </style>
 </head>
 <audio id="theme" src="entireobservableuniversetheme.mp3" autoplay loop></audio>
@@ -68,6 +78,11 @@
  startTheme();
  ["click", "keydown", "touchstart", "scroll"].forEach(e =>
   document.addEventListener(e, startTheme));
+</script>
+<script>
+ document.getElementById("bloat-trigger").addEventListener("click", () => {
+  document.querySelector(".stuff").classList.add("stretching");
+ });
 </script>
 <body style="text-align: center;">
 <h1 class="buzzwords">BITCOIN, POLITICS, TECHNOLOGY, AGRICULTURE, OLD YORK, OLD ZEALAND, GEOGRAPHY, GEOMETRY, GEOGRAPHY DASH, GEOMETRY DASH, XBOX 360, XBOX 370, PS5, PS6, PS7, GTA6, GTA 6, GTA 7</h1> 
@@ -116,7 +131,7 @@
  <img src="stuff/bloat.3.gif" alt="">
  <img src="stuff/bloat.4.png" alt="">
  <img src="stuff/bloat.5.png" alt="">
- <img src="stuff/bloat.6.png" alt="">
+ <img src="stuff/bloat.6.png" alt="" id="bloat-trigger">
  <img src="stuff/lets%20a%20go.png" alt="">
 </div>
 </body>
