@@ -79,11 +79,6 @@
  ["click", "keydown", "touchstart", "scroll"].forEach(e =>
   document.addEventListener(e, startTheme));
 </script>
-<script>
- document.getElementById("bloat-trigger").addEventListener("click", () => {
-  document.querySelector(".stuff").classList.add("stretching");
- });
-</script>
 <body style="text-align: center;">
 <h1 class="buzzwords">BITCOIN, POLITICS, TECHNOLOGY, AGRICULTURE, OLD YORK, OLD ZEALAND, GEOGRAPHY, GEOMETRY, GEOGRAPHY DASH, GEOMETRY DASH, XBOX 360, XBOX 370, PS5, PS6, PS7, GTA6, GTA 6, GTA 7</h1> 
 <div class="logo">
@@ -134,5 +129,10 @@
  <img src="stuff/bloat.6.png" alt="" id="bloat-trigger">
  <img src="stuff/lets%20a%20go.png" alt="">
 </div>
+<script>
+ document.getElementById("bloat-trigger").addEventListener("click", () => {
+  document.querySelector(".stuff").classList.add("stretching");
+ });
+</script>
 </body>
 </html>
