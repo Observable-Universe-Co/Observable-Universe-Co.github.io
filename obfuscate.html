@@ -47,19 +47,25 @@
     letter-spacing: 0.04em;
     border: 5px solid transparent;
     border-radius: 24px;
-    /* Layer 1 fills the inside, layer 2 shows through the border */
+    /* Layer 1 fills the inside, layer 2 shows through the border.
+       Colors are matched to the OBFUSCATE logo. */
     background:
       linear-gradient(#11111c, #11111c) padding-box,
-      linear-gradient(90deg, #ff0040, #ff8a00, #ffe600, #2bff72,
-                      #00d4ff, #5b5bff, #d000ff, #ff0040) border-box;
-    background-size: auto, 300% 100%;
-    animation: rainbow 4s linear infinite;
+      conic-gradient(from var(--angle),
+        #e8452a, #f08a32, #f8d648, #5cb43c,
+        #2230f0, #7a1cf5, #c42be0, #e8452a) border-box;
+    animation: circle 4s linear infinite;
     transition: transform 0.2s, box-shadow 0.2s;
   }
 
-  @keyframes rainbow {
-    from { background-position: 0 0, 0 0; }
-    to   { background-position: 0 0, 150% 0; }
+  @property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes circle {
+    to { --angle: 360deg; }
   }
 
   .game:hover,
