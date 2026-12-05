@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obfuscate</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: #07070d;
+    color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 56px;
+  }
+
+  .logo {
+    display: block;
+    width: min(520px, 90vw);
+    max-height: 260px;
+    object-fit: contain;
+  }
+
+  .games {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    width: min(1100px, 100%);
+  }
+
+  .game {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    color: #fff;
+    text-decoration: none;
+    font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 5px solid transparent;
+    border-radius: 24px;
+    /* Layer 1 fills the inside, layer 2 shows through the border */
+    background:
+      linear-gradient(#11111c, #11111c) padding-box,
+      linear-gradient(90deg, #ff0040, #ff8a00, #ffe600, #2bff72,
+                      #00d4ff, #5b5bff, #d000ff, #ff0040) border-box;
+    background-size: auto, 300% 100%;
+    animation: rainbow 4s linear infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  @keyframes rainbow {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 0 0, 150% 0; }
+  }
+
+  .game:hover,
+  .game:focus-visible {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 0 36px rgba(140, 100, 255, 0.55);
+    outline: none;
+  }
+
+  .game:focus-visible { box-shadow: 0 0 0 4px #fff; }
+
+  .game svg { width: 45%; height: 45%; }
+
+  @media (max-width: 800px) {
+    .games { grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 520px; }
+    .game { gap: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .game { animation: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <img class="logo" src="https://theentireobservableuniverse.com/OBFUSCATE.png" alt="Obfuscate">
+  </header>
+
+  <main class="games">
+
+    <a class="game" href="https://theentireobservableuniverse.com/obfuscate/quadrant">
+      <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="6" width="23" height="23" rx="4"/>
+        <rect x="35" y="6" width="23" height="23" rx="4" opacity=".55"/>
+        <rect x="6" y="35" width="23" height="23" rx="4" opacity=".55"/>
+        <rect x="35" y="35" width="23" height="23" rx="4"/>
+      </svg>
+      <span>Quadrant</span>
+    </a>
+
+    <a class="game" href="https://theentireobservableuniverse.com/obfuscate/ball">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+        <circle cx="38" cy="30" r="20"/>
+        <path d="M30 22a11 11 0 0 1 9-5"/>
+        <path d="M4 24h8M2 34h10M6 44h10"/>
+        <path d="M22 59h32"/>
+      </svg>
+      <span>Ball</span>
+    </a>
+
+    <a class="game" href="https://theentireobservableuniverse.com/obfuscate/step">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 56h14V42h14V28h14V14h10"/>
+        <path d="M10 28 24 14M14 14h10v10"/>
+      </svg>
+      <span>Step</span>
+    </a>
+
+    <a class="game" href="https://theentireobservableuniverse.com/obfuscate/zap">
+      <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <path d="M37 3 12 37h16l-3 24 27-36H35z"/>
+      </svg>
+      <span>Zap</span>
+    </a>
+
+  </main>
+
+</body>
+</html>
