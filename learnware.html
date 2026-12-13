@@ -68,6 +68,25 @@
 </head>
 <audio id="theme" src="entireobservableuniversetheme.mp3" autoplay loop></audio>
 <script>
+ // Type 6077 anywhere on the page to go to the video
+ const secretCode = "6077";
+ const videoURL = "https://www.youtube.com/watch?v=VIDEO_ID"; // <-- replace with your link
+ let typed = "";
+
+ document.addEventListener("keydown", (e) => {
+  // Skip held-down keys and non-character keys like Shift
+  if (e.repeat || e.key.length !== 1) return;
+
+  // Remember only the last 4 characters typed
+  typed = (typed + e.key).slice(-secretCode.length);
+
+  if (typed === secretCode) {
+   typed = "";
+   window.location.href = videoURL;
+  }
+ });
+</script>
+<script>
  const theme = document.getElementById("theme");
  function startTheme() {
   theme.play().then(() => {
